@@ -26,7 +26,7 @@ Core logic (ledger, puzzles, run loop) lives in a pure TypeScript package with n
 
 ## Steps
 - [x] 1. npm init -y && npm i -D typescript vite vitest && npm test (add a passing smoke test)
-- [ ] 2. Create src/core/ledger.ts with money/debt/interest functions and unit tests; run npx vitest
+- [x] 2. Create src/core/ledger.ts with money/debt/interest functions and unit tests; run npx vitest
 - [ ] 3. Create src/core/puzzles.ts with a seeded puzzle generator and unit tests; run npx vitest
 - [ ] 4. Create src/core/run.ts with the turn loop (startRun, applyChoice, getLedger) and unit tests; run npx vitest
 - [ ] 5. Add src/cli.ts headless runner and npm run cli; verify a seeded run prints a ledger

@@ -1,0 +1,1 @@
+- 2026-11-30 07:29 Step 1 done: Initialized LedgerQuest: npm init, installed typescript/vite/vitest, added tsconfig.json, npm test script (vitest run), and a passing smoke test (src/smoke.test.ts). Verified with npm test — 1/1 passing.

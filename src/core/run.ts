@@ -34,10 +34,10 @@ export function startRun(config: RunConfig): RunState {
     seed: config.seed,
     startingCash: config.startingCash ?? 100,
     startingDebt: config.startingDebt ?? 0,
-    interestRate: config.interestRate ?? 0.12,
-    targetNetWorth: config.targetNetWorth ?? 500,
+    interestRate: config.interestRate ?? 0.15,
+    targetNetWorth: config.targetNetWorth ?? 1500,
     maxTurns: config.maxTurns ?? 30,
-    salary: config.salary ?? 40,
+    salary: config.salary ?? 35,
   };
   const ledger = createLedger({ cash: cfg.startingCash, debt: cfg.startingDebt, interestRate: cfg.interestRate });
   const puzzle = generatePuzzle(cfg.seed, 0);

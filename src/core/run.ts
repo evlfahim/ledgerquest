@@ -1,10 +1,12 @@
 // Run loop: ties ledger + puzzles together. Pure TypeScript, no DOM.
 
+import type { Ledger } from './ledger.ts';
 import {
-  Ledger, createLedger, applyIncome, applyExpense, payInterest, advanceTurn,
+  createLedger, applyIncome, applyExpense, payInterest, advanceTurn,
   isBankrupt, netWorth,
-} from './ledger';
-import { Puzzle, PuzzleOption, generatePuzzle, applyPuzzleOption } from './puzzles';
+} from './ledger.ts';
+import type { Puzzle, PuzzleOption } from './puzzles.ts';
+import { generatePuzzle, applyPuzzleOption } from './puzzles.ts';
 
 export type RunStatus = 'active' | 'won' | 'lost';
 

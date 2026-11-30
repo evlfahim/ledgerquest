@@ -28,7 +28,7 @@ Core logic (ledger, puzzles, run loop) lives in a pure TypeScript package with n
 - [x] 1. npm init -y && npm i -D typescript vite vitest && npm test (add a passing smoke test)
 - [x] 2. Create src/core/ledger.ts with money/debt/interest functions and unit tests; run npx vitest
 - [x] 3. Create src/core/puzzles.ts with a seeded puzzle generator and unit tests; run npx vitest
-- [ ] 4. Create src/core/run.ts with the turn loop (startRun, applyChoice, getLedger) and unit tests; run npx vitest
+- [x] 4. Create src/core/run.ts with the turn loop (startRun, applyChoice, getLedger) and unit tests; run npx vitest
 - [ ] 5. Add src/cli.ts headless runner and npm run cli; verify a seeded run prints a ledger
 - [ ] 6. Add Vite app shell in index.html and src/main.ts rendering the ledger and current puzzle; run npm run build
 - [ ] 7. Wire UI to core: render rooms, choices, and live ledger; run npx vitest and npm run build

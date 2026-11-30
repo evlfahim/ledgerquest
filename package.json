@@ -1,0 +1,16 @@
+{
+  "name": "ledgerquest",
+  "version": "0.1.0",
+  "description": "A browser roguelike where every run is an economy puzzle",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "build": "vite build",
+    "cli": "node --experimental-strip-types src/cli.ts"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

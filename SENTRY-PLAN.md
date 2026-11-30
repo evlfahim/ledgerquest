@@ -25,7 +25,7 @@ TypeScript + Vite + Vitest, plain DOM/canvas UI, Node for headless CLI; no paid 
 Core logic (ledger, puzzles, run loop) lives in a pure TypeScript package with no DOM imports; wrap it as a plugin by importing the core and rendering it in any host (browser, Electron, or another game), exposing startRun/applyChoice/getLedger as the plugin API
 
 ## Steps
-- [ ] 1. npm init -y && npm i -D typescript vite vitest && npm test (add a passing smoke test)
+- [x] 1. npm init -y && npm i -D typescript vite vitest && npm test (add a passing smoke test)
 - [ ] 2. Create src/core/ledger.ts with money/debt/interest functions and unit tests; run npx vitest
 - [ ] 3. Create src/core/puzzles.ts with a seeded puzzle generator and unit tests; run npx vitest
 - [ ] 4. Create src/core/run.ts with the turn loop (startRun, applyChoice, getLedger) and unit tests; run npx vitest

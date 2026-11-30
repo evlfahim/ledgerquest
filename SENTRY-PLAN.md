@@ -39,5 +39,5 @@ Core logic (ledger, puzzles, run loop) lives in a pure TypeScript package with n
 - [x] 12. Write README.md with how to run locally, how to test, and how to wrap src/core as a plugin
 - [x] 13. Add 'dev' and 'preview' scripts to package.json so the documented quick start works
 - [x] 14. Remove or fix dead code: isInsolvent/isBankrupt duplication in ledger.ts and run.ts
-- [ ] 15. Make CLI validate the strategy argument and print usage/help on unknown input
+- [x] 15. Make CLI validate the strategy argument and print usage/help on unknown input
 - [ ] 16. Add a browser-level smoke test (e.g. Playwright or jsdom) covering main.ts rendering, localStorage save/load, and keyboard shortcuts

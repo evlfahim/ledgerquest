@@ -1,13 +1,53 @@
 // Headless CLI runner for LedgerQuest.
 // Usage: npm run cli -- <seed> [strategy]
 //   strategy: 'first' (default) | 'greedy' | 'random'
+//   -h, --help: print usage
 
 import { startRun, runToEnd, firstOptionId, getNetWorth } from './core/run.ts';
 import { mulberry32, hashSeed } from './core/puzzles.ts';
 
+const STRATEGIES = ['first', 'greedy', 'random'] as const;
+type Strategy = typeof STRATEGIES[number];
+
+const USAGE = `LedgerQuest CLI
+
+Usage: npm run cli -- <seed> [strategy]
+
+Arguments:
+  <seed>      Run seed (any string, e.g. '42' or 'demo')
+  [strategy]  'first' (default) | 'greedy' | 'random'
+
+Options:
+  -h, --help  Show this help
+
+Examples:
+  npm run cli -- 42
+  npm run cli -- 42 greedy
+  npm run cli -- 42 random
+`;
+
+function fail(msg: string): never {
+  console.error(`Error: ${msg}\n`);
+  console.error(USAGE);
+  process.exit(2);
+}
+
 const args = process.argv.slice(2);
-const seed = args[0] ?? 'demo';
-const strategy = args[1] ?? 'first';
+
+if (args.length === 0 || args.includes('-h') || args.includes('--help')) {
+  console.log(USAGE);
+  process.exit(args.length === 0 ? 2 : 0);
+}
+
+const [seed, strategyArg] = args;
+
+if (args.length > 2) fail(`too many arguments (expected <seed> [strategy])`);
+if (!seed) fail('missing <seed>');
+
+const strategy = (strategyArg ?? 'first') as Strategy;
+if (!STRATEGIES.includes(strategy)) {
+  fail(`unknown strategy '${strategyArg}' (expected one of: ${STRATEGIES.join(', ')})`);
+}
 
 const rng = mulberry32(hashSeed(seed) ^ 0x51ed);
 
@@ -17,7 +57,6 @@ function pick(state: ReturnType<typeof startRun>): string {
     return opts[Math.floor(rng() * opts.length)].id;
   }
   if (strategy === 'greedy') {
-    // pick option with best immediate cash+debt impact
     let best = state.puzzle.options[0];
     let bestScore = -Infinity;
     for (const o of state.puzzle.options) {

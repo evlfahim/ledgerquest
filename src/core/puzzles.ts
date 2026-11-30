@@ -20,26 +20,9 @@ export interface Puzzle {
   options: PuzzleOption[];
 }
 
-export function hashSeed(seed: string | number): number {
-  const s = String(seed);
-  let h = 2166136261 >>> 0;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
+import { hashSeed, mulberry32, difficultyScale } from './rng.ts';
 
-export function mulberry32(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+export { hashSeed, mulberry32, difficultyScale };
 
 const TYPES: PuzzleType[] = ['budget', 'invest', 'renegotiate', 'gamble'];
 
@@ -49,12 +32,13 @@ function round2(n: number): number {
 
 export function generatePuzzle(seed: string | number, turn = 0): Puzzle {
   const rng = mulberry32(hashSeed(seed) ^ (turn * 0x9e3779b1));
+  const scale = difficultyScale(turn);
   const type = TYPES[Math.floor(rng() * TYPES.length)];
   const id = `${type}-${hashSeed(seed).toString(36)}-${turn}`;
 
   switch (type) {
     case 'budget': {
-      const cut = 10 + Math.floor(rng() * 40);
+      const cut = Math.round((10 + Math.floor(rng() * 40)) * scale);
       const save = round2(cut * (0.5 + rng() * 0.5));
       return {
         id, type,
@@ -68,7 +52,7 @@ export function generatePuzzle(seed: string | number, turn = 0): Puzzle {
       };
     }
     case 'invest': {
-      const stake = 20 + Math.floor(rng() * 60);
+      const stake = Math.round((20 + Math.floor(rng() * 60)) * scale);
       const returnRate = 0.1 + rng() * 0.3;
       const gain = round2(stake * returnRate);
       return {
@@ -84,7 +68,7 @@ export function generatePuzzle(seed: string | number, turn = 0): Puzzle {
     }
     case 'renegotiate': {
       const rateCut = round2(0.01 + rng() * 0.04);
-      const fee = 5 + Math.floor(rng() * 15);
+      const fee = Math.round((5 + Math.floor(rng() * 15)) * scale);
       return {
         id, type,
         title: 'Renegotiate terms',
@@ -96,7 +80,7 @@ export function generatePuzzle(seed: string | number, turn = 0): Puzzle {
       };
     }
     case 'gamble': {
-      const stake = 15 + Math.floor(rng() * 45);
+      const stake = Math.round((15 + Math.floor(rng() * 45)) * scale);
       const win = round2(stake * (1.2 + rng() * 1.2));
       const lose = round2(stake * (0.3 + rng() * 0.5));
       return {

@@ -4,6 +4,8 @@
   "description": "A browser roguelike where every run is an economy puzzle",
   "type": "module",
   "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
     "test": "vitest run",
     "build": "vite build",
     "cli": "node --experimental-strip-types src/cli.ts"

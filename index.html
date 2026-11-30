@@ -15,9 +15,10 @@
         <label for="seed">Seed</label>
         <input id="seed" type="text" value="demo" />
         <button id="start" type="button">Start run</button>
+        <button id="continue" type="button" hidden>Continue saved run</button>
       </section>
       <section id="game" hidden>
-        <div class="game-bar"><button id="reset" type="button">New run</button></div>
+        <div class="game-bar"><button id="reset" type="button">New run</button><button id="save" type="button">Save</button><button id="clear" type="button">Clear save</button></div>
         <aside id="ledger-panel" class="card" aria-label="Ledger"></aside>
         <section id="puzzle-panel" class="card" aria-label="Current puzzle"></section>
         <section id="history-panel" class="card" aria-label="History"></section>

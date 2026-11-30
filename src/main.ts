@@ -2,6 +2,10 @@ import './style.css';
 import { startRun, applyChoice, getLedger, getNetWorth } from './core/run.ts';
 import type { RunState } from './core/run.ts';
 import { roomFor } from './core/rooms.ts';
+import { saveRun, loadRun, clearRun } from './core/save.ts';
+
+const storage = window.localStorage;
+function persist() { if (state) saveRun(storage, state); }
 
 const fmt = (n: number) => `$${n.toFixed(2)}`;
 
@@ -51,7 +55,7 @@ function renderPuzzle(s: RunState) {
     btn.type = 'button';
     btn.className = 'choice';
     btn.innerHTML = `<strong><span class="key">${i + 1}</span> ${opt.label}</strong><span>${opt.detail}</span>`;
-    btn.addEventListener('click', () => { state = applyChoice(state!, opt.id); render(); });
+    btn.addEventListener('click', () => { state = applyChoice(state!, opt.id); persist(); render(); });
     choices.appendChild(btn);
   });
 }
@@ -76,17 +80,37 @@ function start() {
   state = startRun({ seed });
   $('setup').hidden = true;
   $('game').hidden = false;
+  persist();
+  render();
+}
+
+function continueRun() {
+  const loaded = loadRun(storage);
+  if (!loaded) return;
+  state = loaded;
+  $('setup').hidden = true;
+  $('game').hidden = false;
   render();
 }
 
 function reset() {
   state = null;
+  clearRun(storage);
   $('game').hidden = true;
   $('setup').hidden = false;
+  refreshContinue();
   ($('seed') as HTMLInputElement).focus();
 }
 
+function refreshContinue() {
+  const btn = $('continue') as HTMLButtonElement;
+  btn.hidden = !loadRun(storage);
+}
+
 $('start').addEventListener('click', start);
+$('continue').addEventListener('click', continueRun);
+$('save').addEventListener('click', () => { persist(); });
+$('clear').addEventListener('click', () => { clearRun(storage); refreshContinue(); });
 $('reset').addEventListener('click', reset);
 ($('seed') as HTMLInputElement).addEventListener('keydown', (e) => {
   if ((e as KeyboardEvent).key === 'Enter') start();
@@ -96,8 +120,11 @@ document.addEventListener('keydown', (e) => {
   const n = parseInt(e.key, 10);
   if (n >= 1 && n <= state.puzzle.options.length) {
     state = applyChoice(state, state.puzzle.options[n - 1].id);
+    persist();
     render();
   }
 });
+
+refreshContinue();
 
 (window as unknown as { ledgerquest: unknown }).ledgerquest = { startRun, applyChoice, getLedger, getNetWorth };

@@ -6,6 +6,7 @@
     <title>LedgerQuest</title>
   </head>
   <body>
+    <a class="skip-link" href="#setup">Skip to main content</a>
     <main id="app">
       <header>
         <h1>LedgerQuest</h1>
@@ -17,7 +18,7 @@
         <button id="start" type="button">Start run</button>
         <button id="continue" type="button" hidden>Continue saved run</button>
       </section>
-      <section id="game" hidden>
+      <section id="game" hidden aria-label="Game">
         <div class="game-bar"><button id="reset" type="button">New run</button><button id="save" type="button">Save</button><button id="clear" type="button">Clear save</button></div>
         <aside id="ledger-panel" class="card" aria-label="Ledger"></aside>
         <section id="puzzle-panel" class="card" aria-label="Current puzzle"></section>

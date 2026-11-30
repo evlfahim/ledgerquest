@@ -34,6 +34,6 @@ Core logic (ledger, puzzles, run loop) lives in a pure TypeScript package with n
 - [x] 7. Wire UI to core: render rooms, choices, and live ledger; run npx vitest and npm run build
 - [x] 8. Add localStorage save/load with schema versioning and a round-trip test; run npx vitest
 - [x] 9. Add seeded RNG and difficulty scaling; verify identical seeds produce identical runs with npm run cli
-- [ ] 10. Add accessibility and responsive checks (keyboard focus, contrast, mobile layout); run npm run build and manual smoke test
+- [x] 10. Add accessibility and responsive checks (keyboard focus, contrast, mobile layout); run npm run build and manual smoke test
 - [ ] 11. Add a small balance pass: tune interest/debt/puzzle payoffs and assert no-run-stalls with a 100-seed sweep; run npx vitest
 - [ ] 12. Write README.md with how to run locally, how to test, and how to wrap src/core as a plugin

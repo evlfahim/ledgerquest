@@ -29,7 +29,7 @@ function renderLedger(s: RunState) {
       <div><dt>Turn</dt><dd>${l.turn} / ${s.config.maxTurns}</dd></div>
       <div><dt>Target</dt><dd>${fmt(s.config.targetNetWorth)}</dd></div>
     </dl>
-    <p class="status status-${s.status}" role="status">${s.status === 'active' ? 'In progress' : s.status === 'won' ? '🏆 Won!' : '💀 Lost'}</p>
+    <p class="status status-${s.status}" role="status" aria-live="polite">${s.status === 'active' ? 'In progress' : s.status === 'won' ? '🏆 Won!' : '💀 Lost'}</p>
   `;
 }
 

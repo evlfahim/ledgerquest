@@ -17,3 +17,5 @@
 - 2026-11-30 07:43 Reviewer: 7/10. Solid, tested core with deterministic CLI and clean plugin-ready architecture, but ships with a broken quick-start (missing dev script), dead/duplicated ledger logic, silent CLI fallbacks, and no browser-level UI verification.
 - 2026-11-30 07:44 Step 13 done: Added dev (vite) and preview (vite preview) scripts to package.json. Verified dev server serves HTTP 200 on a test port and preview serves the built dist/ with HTTP 200.
 - 2026-11-30 07:45 Step 14 done: Removed dead isInsolvent/isBankrupt from ledger.ts and run.ts; run loop now uses a single cash<0 loss check. Removed the bankruptcy test and import. Full suite 37/37 passing.
+- 2026-11-30 07:45 Step 15 done: CLI now validates args: unknown strategy/extra args exit 2 with usage on stderr; -h/--help prints usage (exit 0); no args prints usage (exit 2). Verified greedy/bogus/help/no-args/extra-args paths; full suite 37/37 passing.
+- 2026-11-30 07:50 Step 16 done: Added src/main.smoke.test.ts (jsdom) covering main.ts rendering (setup→game, ledger/puzzle panels), keyboard shortcuts 1..n, and localStorage save/load round-trip via Continue button. Full suite 40/40 passing.

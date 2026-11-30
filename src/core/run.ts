@@ -3,7 +3,7 @@
 import type { Ledger } from './ledger.ts';
 import {
   createLedger, applyIncome, applyExpense, payInterest, advanceTurn,
-  isBankrupt, netWorth,
+  netWorth,
 } from './ledger.ts';
 import type { Puzzle, PuzzleOption } from './puzzles.ts';
 import { generatePuzzle, applyPuzzleOption } from './puzzles.ts';
@@ -80,7 +80,7 @@ export function applyChoice(state: RunState, optionId: string): RunState {
   const nw = netWorth(ledger);
   let status: RunStatus = 'active';
   if (nw >= state.config.targetNetWorth) status = 'won';
-  else if (isBankrupt(ledger) || ledger.cash < 0) status = 'lost';
+  else if (ledger.cash < 0) status = 'lost';
   else if (ledger.turn >= state.config.maxTurns) status = 'lost';
 
   const nextPuzzle = status === 'active' ? generatePuzzle(state.seed, ledger.turn) : state.puzzle;

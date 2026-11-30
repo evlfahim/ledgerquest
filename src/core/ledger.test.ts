@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   createLedger, netWorth, interestFor, applyIncome, applyExpense,
-  payInterest, borrow, repay, advanceTurn, isBankrupt,
+  payInterest, borrow, repay, advanceTurn,
 } from './ledger';
 
 describe('ledger', () => {
@@ -57,11 +57,6 @@ describe('ledger', () => {
     l = advanceTurn(l);
     expect(l.turn).toBe(1);
     expect(l.income).toBe(0);
-  });
-
-  it('detects bankruptcy', () => {
-    expect(isBankrupt(createLedger({ cash: -1, debt: 0 }))).toBe(true);
-    expect(isBankrupt(createLedger({ cash: -1, debt: 10 }))).toBe(false);
   });
 
   it('rejects negative amounts', () => {

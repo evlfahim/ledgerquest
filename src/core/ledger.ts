@@ -68,11 +68,3 @@ export function repay(l: Ledger, amount: number): Ledger {
 export function advanceTurn(l: Ledger): Ledger {
   return { ...l, turn: l.turn + 1, income: 0, expenses: 0, interestPaid: 0 };
 }
-
-export function isBankrupt(l: Ledger): boolean {
-  return l.cash < 0 && l.debt <= 0;
-}
-
-export function isInsolvent(l: Ledger): boolean {
-  return l.cash < 0 || netWorth(l) < 0 && l.cash < 0;
-}

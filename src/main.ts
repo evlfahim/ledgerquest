@@ -1,7 +1,7 @@
 import './style.css';
 import { startRun, applyChoice, getLedger, getNetWorth } from './core/run.ts';
 import type { RunState } from './core/run.ts';
-import { netWorth } from './core/ledger.ts';
+import { roomFor } from './core/rooms.ts';
 
 const fmt = (n: number) => `$${n.toFixed(2)}`;
 
@@ -25,35 +25,35 @@ function renderLedger(s: RunState) {
       <div><dt>Turn</dt><dd>${l.turn} / ${s.config.maxTurns}</dd></div>
       <div><dt>Target</dt><dd>${fmt(s.config.targetNetWorth)}</dd></div>
     </dl>
-    <p class="status status-${s.status}">${s.status === 'active' ? 'In progress' : s.status === 'won' ? '🏆 Won!' : '💀 Lost'}</p>
+    <p class="status status-${s.status}" role="status">${s.status === 'active' ? 'In progress' : s.status === 'won' ? '🏆 Won!' : '💀 Lost'}</p>
   `;
 }
 
 function renderPuzzle(s: RunState) {
-  const p = s.puzzle;
   const panel = $('puzzle-panel');
   if (s.status !== 'active') {
     panel.innerHTML = `<h2>Run over</h2><p>${s.status === 'won' ? 'You reached the target net worth.' : 'The run ended.'}</p>`;
     return;
   }
+  const p = s.puzzle;
+  const room = roomFor(p);
   panel.innerHTML = `
+    <p class="room-tag">${room.icon} ${room.name}</p>
     <h2>${p.title}</h2>
     <p class="puzzle-type">${p.type}</p>
+    <p class="flavor">${room.flavor}</p>
     <p>${p.description}</p>
     <div class="choices"></div>
   `;
   const choices = panel.querySelector('.choices')!;
-  for (const opt of p.options) {
+  p.options.forEach((opt, i) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'choice';
-    btn.innerHTML = `<strong>${opt.label}</strong><span>${opt.detail}</span>`;
-    btn.addEventListener('click', () => {
-      state = applyChoice(state!, opt.id);
-      render();
-    });
+    btn.innerHTML = `<strong><span class="key">${i + 1}</span> ${opt.label}</strong><span>${opt.detail}</span>`;
+    btn.addEventListener('click', () => { state = applyChoice(state!, opt.id); render(); });
     choices.appendChild(btn);
-  }
+  });
 }
 
 function renderHistory(s: RunState) {
@@ -79,10 +79,25 @@ function start() {
   render();
 }
 
+function reset() {
+  state = null;
+  $('game').hidden = true;
+  $('setup').hidden = false;
+  ($('seed') as HTMLInputElement).focus();
+}
+
 $('start').addEventListener('click', start);
+$('reset').addEventListener('click', reset);
 ($('seed') as HTMLInputElement).addEventListener('keydown', (e) => {
   if ((e as KeyboardEvent).key === 'Enter') start();
 });
+document.addEventListener('keydown', (e) => {
+  if (!state || state.status !== 'active') return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= state.puzzle.options.length) {
+    state = applyChoice(state, state.puzzle.options[n - 1].id);
+    render();
+  }
+});
 
-// expose for debugging / tests
-(window as unknown as { ledgerquest: unknown }).ledgerquest = { startRun, applyChoice, getLedger, getNetWorth, netWorth };
+(window as unknown as { ledgerquest: unknown }).ledgerquest = { startRun, applyChoice, getLedger, getNetWorth };
